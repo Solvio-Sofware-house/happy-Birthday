@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nisa ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg:#1f0a2b; --wine:#3a0f3d; --gold:#ff8fd8; --gold2:#ffd6f4; --rose:#8fdcff; --cream:#fff0fb;
+            --panel:rgba(40,12,52,.62); --gr:255,143,216; --rr:143,220,255; --g2r:255,214,244; --line:rgba(var(--gr),.38);
+            --g1:#4a1a5e; --g2:#2b1045; --g3:#12041c; --k1:#d94fb5; --k2:#5d8cff; --k3:#8b3fd1;
+            --c1a:#ff9ad6; --c1b:#d94fb5; --c3a:#bfe9ff; --c3b:#7ad0ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 10%, var(--g1) 0%, transparent 45%),
+                radial-gradient(circle at 85% 90%, var(--g2) 0%, transparent 50%),
+                linear-gradient(160deg, var(--bg), var(--bg) 60%, var(--g3));
+            background-attachment: fixed;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--cream);
+            position: relative;
+            transition: color .4s;
+        }
+
+        #mesh { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+        .bokeh { position: fixed; border-radius: 50%; filter: blur(50px); pointer-events: none; z-index: 0; opacity: .35; animation: bokeh 14s ease-in-out infinite alternate; }
+        .bokeh.b1 { width: 260px; height: 260px; background: var(--k1); top: -50px; left: -50px; }
+        .bokeh.b2 { width: 300px; height: 300px; background: var(--k2); bottom: -80px; right: -60px; animation-delay: -5s; }
+        .bokeh.b3 { width: 200px; height: 200px; background: var(--k3); top: 45%; left: 55%; animation-delay: -9s; }
+        @keyframes bokeh { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px,-50px) scale(1.25); } }
+
+        body::after { content: ''; position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle, transparent 55%, rgba(0,0,0,.55) 100%); }
+
+        #cursorGlow {
+            position: fixed; width: 280px; height: 280px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--gr),.2), transparent 65%);
+            pointer-events: none; z-index: 1; transform: translate(-50%, -50%);
+        }
+
+        #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+
+        #petals { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .petal { position: absolute; top: -40px; opacity: .8; animation: petalFall linear infinite; }
+        @keyframes petalFall {
+            0% { transform: translateY(-40px) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: .85; }
+            50% { transform: translateY(55vh) translateX(50px) rotate(200deg); }
+            100% { transform: translateY(110vh) translateX(-30px) rotate(420deg); opacity: 0; }
+        }
+
+        .page-screen {
+            display: none; width: 100%; max-width: 720px; padding: 56px 15px 25px;
+            text-align: center; position: relative; z-index: 100;
+            animation: screenIn .9s cubic-bezier(.2,.9,.3,1.2) both;
+        }
+        @keyframes screenIn { 0% { opacity: 0; transform: translateY(35px) scale(.94); filter: blur(10px); } 100% { opacity: 1; transform: none; filter: none; } }
+
+        .h-title {
+            font-family: 'Playfair Display', serif; font-weight: 800; font-size: 2.2rem; margin-bottom: 16px;
+            background: linear-gradient(90deg, #fff1e2 0%, var(--gold) 30%, #fff 50%, var(--gold) 70%, #fff1e2 100%);
+            background-size: 250% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite, bob 4s ease-in-out infinite; display: block;
+            filter: drop-shadow(0 3px 10px rgba(var(--gr),.25));
+        }
+        @keyframes shimmer { to { background-position: 250% center; } }
+        @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+        .tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--gold2); margin-bottom: 10px; opacity: .95; }
+
+        .panel {
+            background: var(--panel); backdrop-filter: blur(14px);
+            border: 1px solid var(--line); border-radius: 22px;
+            box-shadow: 0 12px 40px rgba(0,0,0,.4), inset 0 0 30px rgba(var(--gr),.05);
+            position: relative; overflow: hidden;
+        }
+        .panel::before {
+            content: ''; position: absolute; inset: -2px; border-radius: 22px; padding: 2px;
+            background: conic-gradient(from var(--a, 0deg), transparent 0 72%, var(--gold) 86%, transparent 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: borderSpin 5s linear infinite; pointer-events: none;
+        }
+        @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+        @keyframes borderSpin { to { --a: 360deg; } }
+
+        .btn {
+            font-family: 'Playfair Display', serif; font-size: .95rem; letter-spacing: 1px; font-weight: 600;
+            color: var(--wine); background: linear-gradient(135deg, var(--gold2), var(--gold), #d9a24a);
+            border: none; padding: 13px 30px; border-radius: 30px; cursor: pointer;
+            box-shadow: 0 6px 22px rgba(var(--gr),.45); margin-top: 20px; position: relative; overflow: hidden;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 32px rgba(var(--gr),.75); }
+        .btn:active { transform: scale(.95); }
+        .btn::after { content: ''; position: absolute; top: 0; left: -80%; width: 45%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-20deg); animation: shine 2.8s ease-in-out infinite; }
+        @keyframes shine { 0% { left: -80
